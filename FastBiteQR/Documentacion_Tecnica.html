@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documento Técnico - FastBite QR</title>
+    <style>
+        body { font-family: Arial, Helvetica, sans-serif; line-height: 1.6; color: #222; max-width: 920px; margin: 28px auto; padding: 0 20px; background: #f8fafc; }
+        header { background: #a60f1b; color: white; padding: 22px 26px; border-radius: 10px; margin-bottom: 20px; }
+        header h1 { margin: 0 0 6px 0; font-size: 25px; }
+        header p { margin: 3px 0; font-size: 14px; }
+        h2 { color: #a60f1b; border-bottom: 2px solid #a60f1b; padding-bottom: 5px; margin-top: 22px; font-size: 19px; }
+        .bloque { background: white; padding: 18px 22px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 18px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+        th { background: #a60f1b; color: white; padding: 9px 10px; text-align: left; }
+        td { padding: 9px 10px; border: 1px solid #e2e8f0; vertical-align: top; }
+        code { background: #fef2f2; color: #a60f1b; padding: 2px 5px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; }
+        footer { text-align: center; font-size: 12px; color: #666; margin: 25px 0; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Documento Técnico del Proyecto: FastBite QR</h1>
+    <p><strong>Asignatura:</strong> Programación (CEUTEC) — Grupo 2</p>
+    <p><strong>Integrantes:</strong> Karla Cecilia Alejandro Pérez y Laurel Xiomara Cerrato Ramírez</p>
+    <p><strong>Paquete Java:</strong> <code>foodcourt</code> | <strong>IDE:</strong> Apache NetBeans</p>
+</header>
+
+<div class="bloque">
+    <h2>1. Descripción del Problema y Solución</h2>
+    <p>En los Food Courts de los centros comerciales hay muchos kioscos y poco espacio frente al mostrador, por lo que los clientes compran su comida y se van a sentar lejos. FastBite QR organiza el proceso en consola Java: toma el pedido, calcula el total con descuento e ISV (15%), genera un número de orden y un código QR en pantalla, envía la orden al panel de cocina y notifica cuando el pedido está listo para retirar.</p>
+</div>
+
+<div class="bloque">
+    <h2>2. Clases del Paquete <code>foodcourt</code></h2>
+    <table>
+        <tr><th>Archivo</th><th>Responsable</th><th>Qué hace</th></tr>
+        <tr>
+            <td><code>FastBiteQR.java</code></td>
+            <td>Karla Alejandro</td>
+            <td>Es la clase principal (<code>main</code>). Contiene el menú principal que conecta las opciones del cliente con el panel del despachador.</td>
+        </tr>
+        <tr>
+            <td><code>ModuloCliente.java</code></td>
+            <td>Karla Alejandro</td>
+            <td>Maneja el menú del kiosco en una matriz bidimensional, el ordenamiento por precio con burbuja, la toma de pedidos, facturación, códigos QR, consulta del estado del turno y la creación/apertura de archivos HTML.</td>
+        </tr>
+        <tr>
+            <td><code>Pedido.java</code></td>
+            <td>Laurel Cerrato</td>
+            <td>Representa cada orden del cliente: guarda número de orden, nombre, total, arreglo de productos y cantidades (máximo 10), estado actual (1 al 4) y tiempo de espera en segundos.</td>
+        </tr>
+        <tr>
+            <td><code>Despachador.java</code></td>
+            <td>Laurel Cerrato</td>
+            <td>Controla la cola de pedidos activos, avanza los estados de cocina, emite notificaciones con sonido (<code>\007</code>), revisa pedidos sin retirar después de 120 segundos, guarda el historial y saca el reporte de ventas diarias.</td>
+        </tr>
+    </table>
+</div>
+
+<div class="bloque">
+    <h2>3. Arreglos Utilizados</h2>
+    <ul>
+        <li><strong>Matriz Bidimensional (<code>String[][] menuKiosco</code>):</strong> 8 combos con 5 datos cada uno (código, descripción, categoría, precio y tiempo estimado).</li>
+        <li><strong>Arreglos Unidimensionales en <code>ModuloCliente</code>:</strong> <code>ordenesQR[]</code>, <code>tokensQR[]</code>, <code>subtotalesQR[]</code>, <code>descuentosQR[]</code>, <code>impuestosQR[]</code> y <code>tiemposQR[]</code> para asociar cada orden con su código QR y desglose de cobro.</li>
+        <li><strong>Arreglos en <code>Pedido</code> y <code>Despachador</code>:</strong> <code>productos[]</code>, <code>cantidades[]</code>, <code>cola[]</code>, <code>historial[]</code>, <code>nombresProductos[]</code> y <code>unidadesVendidas[]</code>.</li>
+    </ul>
+</div>
+
+<div class="bloque">
+    <h2>4. Característica Nueva Implementada y Librerías</h2>
+    <p>Como característica nueva no vista en clases se implementó la <strong>generación automática de archivos HTML y su apertura directa en el navegador</strong> utilizando <code>java.io.FileWriter</code>, <code>java.io.PrintWriter</code> y <code>java.awt.Desktop</code>. Esta funcionalidad se usa en cuatro momentos del programa: al confirmar un pedido (<code>Ticket_Orden_QR.html</code>), al consultar el turno por QR (actualizando el color y estado del ticket), al exportar el reporte de ventas (<code>Reporte_Ventas_FastBite.html</code>) y al abrir esta documentación desde el menú.</p>
+    <table>
+        <tr><th>Librería</th><th>Para qué se usó</th></tr>
+        <tr><td><code>java.io.File</code>, <code>FileWriter</code>, <code>PrintWriter</code>, <code>IOException</code></td><td>Crear y escribir los archivos HTML en la carpeta del proyecto controlando errores con <code>try-catch</code>.</td></tr>
+        <tr><td><code>java.awt.Desktop</code></td><td>Abrir el archivo HTML automáticamente en el navegador web del sistema.</td></tr>
+        <tr><td><code>java.time.LocalDateTime</code> y <code>DateTimeFormatter</code></td><td>Colocar la fecha y hora actual en los tickets y reportes generados.</td></tr>
+        <tr><td><code>java.util.Scanner</code>, <code>Random</code>, <code>Locale</code></td><td>Leer datos por teclado, generar el PIN de 4 dígitos del código QR y mostrar decimales con punto.</td></tr>
+    </table>
+</div>
+
+<div class="bloque">
+    <h2>5. Funciones Principales por Clase</h2>
+    <table>
+        <tr><th>Clase</th><th>Funciones</th></tr>
+        <tr><td><code>FastBiteQR</code></td><td><code>main()</code>, <code>mostrarMenuPrincipal()</code>, <code>verOpcionesMenu()</code></td></tr>
+        <tr><td><code>ModuloCliente</code></td><td><code>pedirEntero()</code>, <code>cargarDatosPrueba()</code>, <code>guardarInfoQR()</code>, <code>mostrarMenu()</code>, <code>mostrarMenuOrdenadoPrecio()</code>, <code>tomarPedido()</code>, <code>buscarPedidoTotal()</code>, <code>consultarTurnoQR()</code>, <code>textoEstadoSinAcentos()</code>, <code>crearTicketHTML()</code>, <code>crearReporteVentasHTML()</code>, <code>abrirEnNavegador()</code>, <code>abrirDocTecnico()</code></td></tr>
+        <tr><td><code>Pedido</code></td><td><code>Pedido()</code>, <code>agregarProducto()</code>, <code>setEstado()</code>, <code>getNombreEstado()</code>, <code>getSegundosEspera()</code>, <code>getSegundosListo()</code> y métodos getters</td></tr>
+        <tr><td><code>Despachador</code></td><td><code>recibirPedido()</code>, <code>buscarPedido()</code>, <code>contarPorEstado()</code>, <code>mostrarCola()</code>, <code>avanzarEstado()</code>, <code>enviarNotificacion()</code>, <code>retirarDeCola()</code>, <code>pasarAlHistorial()</code>, <code>registrarProductos()</code>, <code>buscarProducto()</code>, <code>revisarPedidosSinRetirar()</code>, <code>calcularVentasTotales()</code>, <code>mostrarHistorial()</code>, <code>reporteVentasDiarias()</code>, <code>leerEntero()</code>, <code>iniciarPanel()</code></td></tr>
+    </table>
+</div>
+
+<footer>
+    Proyecto FastBite QR — CEUTEC 2026 — Karla Alejandro &amp; Laurel Cerrato
+</footer>
+
+</body>
+</html>
