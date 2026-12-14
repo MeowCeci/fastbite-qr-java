@@ -22,3 +22,7 @@ Automatizar el flujo de toma de pedidos, facturación, seguimiento de turnos med
 * **Lenguaje:** Java
 * **IDE:** Apache NetBeans
 * **Control de Versiones:** Git & GitHub
+
+## Como ejecutar
+1. Abrir la carpeta `FastBiteQR` en Apache NetBeans.
+2. Ejecutar la clase principal `foodcourt.FastBiteQR`.
